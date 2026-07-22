@@ -2,7 +2,7 @@
 # workstation adds "networkmanager") and list options merge automatically.
 { pkgs, ... }:
 {
-  users.users.gaz = {
+  users.users.coadal = {
     isNormalUser = true;
     extraGroups = [
       "wheel" # sudo

@@ -1,11 +1,11 @@
-# cybergaz-workstation — machine-specific configuration.
+# coadal-workstation — machine-specific configuration.
 # Shared config comes from ../../modules (imported by the flake).
 { config, pkgs, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
   networking = {
-    hostName = "cybergaz-workstation";
+    hostName = "coadal-workstation";
     networkmanager.enable = true;
   };
 
@@ -13,7 +13,7 @@
   nixpkgs.config.nvidia.acceptLicense = true;
 
   # NetworkManager needs the user in its group (merged with the shared groups).
-  users.users.gaz.extraGroups = [ "networkmanager" ];
+  users.users.coadal.extraGroups = [ "networkmanager" ];
 
   # ------------------------------------------------------------------------
   # GPU disable block — INACTIVE, kept for reference.
@@ -47,29 +47,29 @@
   # services.tailscale.enable = true;
   # networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
-  systemd.services.reverse-tunnel = {
-    description = "Reverse SSH tunnel to EC2";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      User = "gaz";
-      ExecStart = ''
-        ${pkgs.autossh}/bin/autossh -M 0 -N \
-          -o "ControlMaster=no" \
-          -o "ControlPath=none" \
-          -o "ServerAliveInterval 30" \
-          -o "ServerAliveCountMax 3" \
-          -o "ExitOnForwardFailure=yes" \
-          -o "StrictHostKeyChecking=no" \
-          -i /home/gaz/.ssh/rev-proxy-ssh \
-          -R 5522:localhost:22 \
-          ubuntu@52.74.70.114
-      '';
-      Restart = "always";
-      RestartSec = 10;
-    };
-  };
+  # systemd.services.reverse-tunnel = {
+  #   description = "Reverse SSH tunnel to EC2";
+  #   after = [ "network-online.target" ];
+  #   wants = [ "network-online.target" ];
+  #   wantedBy = [ "multi-user.target" ];
+  #   serviceConfig = {
+  #     User = "coadal";
+  #     ExecStart = ''
+  #       ${pkgs.autossh}/bin/autossh -M 0 -N \
+  #         -o "ControlMaster=no" \
+  #         -o "ControlPath=none" \
+  #         -o "ServerAliveInterval 30" \
+  #         -o "ServerAliveCountMax 3" \
+  #         -o "ExitOnForwardFailure=yes" \
+  #         -o "StrictHostKeyChecking=no" \
+  #         -i /home/coadal/.ssh/rev-proxy-ssh \
+  #         -R 5522:localhost:22 \
+  #         ubuntu@52.74.70.114
+  #     '';
+  #     Restart = "always";
+  #     RestartSec = 10;
+  #   };
+  # };
 
   # ------------------------------------------------------------------------
   # Tor relay + snowflake proxy

@@ -10,7 +10,7 @@
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep-since 2d --keep 2";
-    # flake = "/home/gaz/nixos-config"; # sets NH_OS_FLAKE for you
+    # flake = "/home/coadal/nixos-config"; # sets NH_OS_FLAKE for you
   };
 
   programs.steam.enable = true;

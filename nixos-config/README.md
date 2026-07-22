@@ -24,7 +24,7 @@ Unified NixOS + Home Manager configuration for all my machines.
 │   ├── programs.nix       # fish, nh, nix-ld, steam, docker, env vars
 │   ├── dev.nix            # rust-overlay toolchain + fff.nvim
 │   ├── packages.nix       # shared system packages
-│   ├── users.nix          # the `gaz` user + storage group
+│   ├── users.nix          # the `coadal` user + storage group
 │   ├── locale.nix         # time / timezone
 │   ├── services.nix       # firewall, cloudflare warp, logind
 │   └── nix.nix            # nix settings, allowUnfree, stateVersion
@@ -41,7 +41,7 @@ Unified NixOS + Home Manager configuration for all my machines.
 How it fits together: `flake.nix` defines `mkHost`, which stacks
 `./modules` (shared) + Home Manager + one `./hosts/<name>` (machine-specific)
 into a NixOS system. Two machines are wired up: `cybergaz-laptop` and
-`cybergaz-workstation`.
+`coadal-workstation`.
 
 ## Apply
 
@@ -50,7 +50,7 @@ into a NixOS system. Two machines are wired up: `cybergaz-laptop` and
 sudo nixos-rebuild switch --flake ~/nixos-config#cybergaz-laptop
 
 # workstation
-sudo nixos-rebuild switch --flake ~/nixos-config#cybergaz-workstation
+sudo nixos-rebuild switch --flake ~/nixos-config#coadal-workstation
 ```
 
 If the flake lives elsewhere, point at that path instead (e.g.
@@ -73,7 +73,7 @@ If the flake lives elsewhere, point at that path instead (e.g.
 
 ## Notes after the merge
 
-- The laptop hostname changed from `cybergaz` to `cybergaz-laptop` so the
+- The laptop hostname changed from `coadal` to `cybergaz-laptop` so the
   hostname matches the flake target.
 - Both machines now use the same **niri** build (the `wip/branch` flake input).
   The workstation previously used the nixpkgs niri; to go back, set

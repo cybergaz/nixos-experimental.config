@@ -1,5 +1,5 @@
 {
-  description = "cybergaz unified nixos + home-manager config (laptop + workstation)";
+  description = "coadal unified nixos + home-manager config (laptop + workstation)";
 
   inputs = {
     # nixpkgs unstable
@@ -82,7 +82,7 @@
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "HMBackup";
               home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.gaz.imports = [ ./home/home.nix ];
+              home-manager.users.coadal.imports = [ ./home/home.nix ];
             }
 
             # the machine-specific module (./hosts/<name>/default.nix)
@@ -95,8 +95,8 @@
         # nixos-rebuild switch --flake ~/nixos-config#cybergaz-laptop
         cybergaz-laptop = mkHost ./hosts/laptop;
 
-        # nixos-rebuild switch --flake ~/nixos-config#cybergaz-workstation
-        cybergaz-workstation = mkHost ./hosts/workstation;
+        # nixos-rebuild switch --flake ~/nixos-config#coadal-workstation
+        coadal-workstation = mkHost ./hosts/workstation;
       };
     };
 }

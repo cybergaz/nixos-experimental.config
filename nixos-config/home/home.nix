@@ -4,8 +4,8 @@
     ./hyprland.nix
   ];
 
-  home.username = "gaz";
-  home.homeDirectory = "/home/gaz";
+  home.username = "coadal";
+  home.homeDirectory = "/home/coadal";
 
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
@@ -65,7 +65,7 @@
       enable = true;
       settings = {
         user = {
-          name = "cybergaz";
+          name = "coadal";
           email = "kkanttechy@gmail.com";
         };
         init.defaultBranch = "master";
